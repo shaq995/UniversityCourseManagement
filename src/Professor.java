@@ -1,18 +1,20 @@
-public class Professor {
-    private String name;
+public final class Professor {
+    private final String staffId;
+    private final String name;
     private String department;
 
-    public Professor(String name, String department) {
-        this.name = name;
-        this.department = department;
+    public Professor(String staffId, String name, String department) {
+        this.staffId = Text.required(staffId);
+        this.name = Text.required(name);
+        setDepartment(department);
+    }
+
+    public String getStaffId() {
+        return staffId;
     }
 
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public String getDepartment() {
@@ -20,11 +22,21 @@ public class Professor {
     }
 
     public void setDepartment(String department) {
-        this.department = department;
+        this.department = Text.required(department);
     }
 
     public boolean worksInSameDepartment(Professor other) {
         return department.equalsIgnoreCase(other.department);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof Professor other && staffId.equals(other.staffId);
+    }
+
+    @Override
+    public int hashCode() {
+        return staffId.hashCode();
     }
 
     @Override
