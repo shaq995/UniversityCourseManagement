@@ -10,10 +10,10 @@ public class CourseSystemTest {
 
     public static void main(String[] args) {
         University school = new University("Test University", "Astana");
-        Professor first = new Professor("Anna", "Math");
-        Professor second = new Professor("David", "IT");
-        Course math = new Course("Algebra", 3, first);
-        Course coding = new Course("Java", 5, second);
+        Professor first = new Professor("P1", "Anna", "Math");
+        Professor second = new Professor("P2", "David", "IT");
+        Course math = new CampusCourse("M1", "Algebra", 3, first, "101");
+        Course coding = new OnlineCourse("C1", "Java", 5, second, "Teams");
 
         check(school.getTotalCredits() == 0, "Empty catalog");
         check(!first.worksInSameDepartment(second), "Different departments");
@@ -40,7 +40,7 @@ public class CourseSystemTest {
             check(math.getCredits() == 5, "Invalid update preserves credits");
         }
         try {
-            new Course("Invalid", -1, first);
+            new CampusCourse("M2", "Invalid", -1, first, "102");
             throw new AssertionError("Negative credits accepted");
         } catch (IllegalArgumentException expected) {
             checks++;
